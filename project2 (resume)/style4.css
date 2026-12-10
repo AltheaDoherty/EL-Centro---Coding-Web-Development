@@ -1,0 +1,145 @@
+/* ==========================================
+   Deep Ocean Elegance Stylesheet (style-ocean.css)
+   ========================================== */
+
+:root {
+  --primary-color: #0b3c5d;    /* Deep Ocean Blue */
+  --accent-color: #328cc1;     /* Coastal Sea Blue / Water Accent */
+  --text-dark: #1d2731;        /* Dark Slate */
+  --text-muted: #526575;       /* Muted Ocean Mist */
+  --bg-light: #f0f4f8;         /* Soft Sea Foam Tint */
+  --card-bg: #ffffff;
+  --border-color: #d9e2ec;     /* Light Aqua-Gray Border */
+  --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: 'Georgia', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #f0f4f8 0%, #e1e9f0 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  padding: 3rem 1rem;
+}
+
+.resume-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 3.5rem;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(11, 60, 93, 0.08);
+  border: 1px solid var(--border-color);
+}
+
+.resume-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--accent-color);
+  margin-bottom: 2.2rem;
+}
+
+.header-text {
+  flex: 1;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 2.3rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-info {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.2px;
+}
+
+.target-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Zoomed-in Photo with Coastal Blue Accent Ring */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.3);
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 4px 15px rgba(11, 60, 93, 0.15);
+  flex-shrink: 0;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.35rem;
+  margin-top: 2.2rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+ul {
+  margin-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}

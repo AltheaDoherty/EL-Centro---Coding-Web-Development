@@ -1,0 +1,140 @@
+/* ==========================================
+   Nature & Forest Green Stylesheet (style-green.css)
+   ========================================== */
+
+:root {
+  --primary-color: #14532d;    /* Deep Forest Green */
+  --accent-color: #059669;     /* Emerald / Sage Accent */
+  --text-dark: #1f2937;        /* Deep Charcoal */
+  --text-muted: #4b5563;       /* Slate Gray */
+  --bg-light: #f0fdf4;         /* Soft Mint / Light Green Tint */
+  --card-bg: #ffffff;
+  --border-color: #d1fae5;     /* Soft Green Border */
+  --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  padding: 3rem 1rem;
+}
+
+.resume-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(20, 83, 45, 0.08), 0 4px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border-color);
+}
+
+.resume-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 3px solid var(--primary-color);
+  margin-bottom: 2rem;
+}
+
+.header-text {
+  flex: 1;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-info {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.target-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Zoomed-in Photo with Forest Green Ring */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.3);
+  border: 3px solid var(--accent-color);
+  box-shadow: 0 4px 15px rgba(5, 150, 105, 0.2);
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  border-bottom: 2px solid #e6f4ea;
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+ul {
+  margin-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}

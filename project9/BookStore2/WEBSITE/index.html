@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f4774">
+  <title>Crimson Pages Bookstore</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Crimson Pages home">
+      <span class="brand-mark" aria-hidden="true">CP</span>
+      <span>Crimson <strong>Pages</strong></span>
+    </a>
+    <a class="header-cart" href="#cart" aria-label="Go to shopping cart">
+      Your bag <span id="header-count" class="count-badge">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A good book is always in season</p>
+        <h1>Find your next<br><span>favorite chapter.</span></h1>
+        <p class="hero-description">Fresh ideas, timeless stories, and practical guides for curious minds.</p>
+        <a class="hero-link" href="#catalog">Explore the collection <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun-disc"></div>
+        <div class="book-stack">
+          <div class="book book-back"><span>IDEAS<br>THAT LAST</span></div>
+          <div class="book book-middle"><span>THE ART OF<br>LEARNING</span></div>
+          <div class="book book-front"><span>READ<br>MORE</span><i></i></div>
+        </div>
+        <span class="art-spark spark-one">✳</span>
+        <span class="art-spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="shop-layout" id="catalog">
+      <div class="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2>Books for curious minds</h2>
+          </div>
+          <div class="catalog-actions">
+            <span class="book-count" id="book-count">6 titles</span>
+            <button class="add-book-button" id="add-book-button" type="button">+ Add a book</button>
+          </div>
+        </div>
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="cart-panel" id="cart">
+        <div class="cart-heading">
+          <div>
+            <p class="eyebrow">Your selection</p>
+            <h2>Shopping bag <span id="cart-count" class="cart-count">(0)</span></h2>
+          </div>
+          <span class="bag-icon" aria-hidden="true">▱</span>
+        </div>
+        <div id="cart-items" class="cart-items" aria-live="polite"></div>
+        <div id="empty-cart" class="empty-cart">
+          <span class="empty-icon" aria-hidden="true">♡</span>
+          <p>Your bag is waiting for a good read.</p>
+          <a href="#catalog">Browse the collection</a>
+        </div>
+        <div class="cart-summary">
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Print-book discount</span><strong id="discount">—</strong></div>
+          <div class="summary-row"><span>Estimated tax</span><strong id="tax">$0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong id="shipping">$0.00</strong></div>
+          <p id="shipping-note" class="shipping-note">Shipping is calculated at checkout.</p>
+          <div class="summary-total"><span>Total</span><strong id="total">$0.00</strong></div>
+          <button class="checkout-button" id="checkout-button" type="button" disabled>Continue to checkout <span aria-hidden="true">→</span></button>
+          <p class="secure-note"><span aria-hidden="true">♡</span> A little joy, delivered to you</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">CP</span><span>Crimson <strong>Pages</strong></span></a>
+    <p>Made for people who love a good story.</p>
+  </footer>
+
+  <dialog id="checkout-dialog" class="checkout-dialog">
+    <form method="dialog" id="checkout-form">
+      <button class="dialog-close" aria-label="Close checkout" value="cancel">×</button>
+      <p class="eyebrow">Almost there</p>
+      <h2>Ready to make it yours?</h2>
+      <p class="dialog-description">Enter your name to prepare your order summary.</p>
+      <label for="customer-name">Your name</label>
+      <input id="customer-name" name="customerName" autocomplete="name" required maxlength="80" placeholder="e.g. Alex">
+      <div id="receipt" class="receipt" hidden></div>
+      <button id="place-order" class="checkout-button" type="submit" value="confirm">Place order <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <script>
+    const books = [
+      { id: "python", title: "Python for Beginners", price: 15.00, format: "Print Book", art: "python", label: "START HERE", tag: "A friendly guide" },
+      { id: "html-css", title: "HTML and CSS", price: 10.00, format: "Print Book", art: "web", label: "BUILD THE WEB", tag: "Design & development" },
+      { id: "linux", title: "The Linux Command Line", price: 20.00, format: "Print Book", art: "linux", label: "COMMAND YOUR CRAFT", tag: "A practical handbook" },
+      { id: "cpp", title: "Introducing C++ (2nd Edition)", price: 8.99, format: "Audio Book", art: "cpp", label: "THINK IN CODE", tag: "Listen & learn" },
+      { id: "java", title: "Java Programming", price: 11.99, format: "E-Book", art: "java", label: "A NEW LANGUAGE", tag: "Instant digital read" },
+      { id: "ai", title: "Coding with AI Assistant", price: 50.00, format: "E-Book", art: "ai", label: "CODE, REIMAGINED", tag: "The future of making" }
+    ];
+    const BOOK_FORMATS = ["Print Book", "Audio Book", "E-Book"];
+    const cart = new Map();
+    const money = amount => `$${amount.toFixed(2)}`;
+    const bookGrid = document.getElementById("book-grid");
+    let addBookWindow = null;
+    let addBookToken = null;
+    let nextCustomBookId = 1;
+
+    function renderBooks() {
+      bookGrid.innerHTML = books.map(book => {
+        const quantity = cart.get(book.id) || 0;
+        const title = escapeHTML(book.title);
+        return `
+          <article class="book-card">
+            <div class="cover cover-${book.art}">
+              <span class="cover-mark">CRIMSON PAGES <i>•</i> ${book.format.toUpperCase()}</span>
+              <span class="cover-title">${book.label}</span>
+              <span class="cover-decoration" aria-hidden="true">${book.art === "ai" ? "✳" : book.art === "java" ? "{ }" : book.art === "cpp" ? "C+" : book.art === "linux" ? ">_" : book.art === "web" ? "&lt;/&gt;" : "Py"}</span>
+              <span class="cover-bottom">A BOOK FOR THE CURIOUS</span>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">${book.tag}</span>
+              <h3>${title}</h3>
+              <span class="format-badge">${book.format}</span>
+              <div class="book-card-bottom">
+                <strong class="book-price">${money(book.price)}</strong>
+                <button class="add-button" type="button" data-add="${book.id}" aria-label="Add ${title} to bag">${quantity ? `Add more <span aria-hidden="true">+</span>` : `Add to bag <span aria-hidden="true">+</span>`}</button>
+              </div>
+              <button class="catalog-remove-button" type="button" data-remove-book="${book.id}">Remove from catalog</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function getTotals() {
+      let subtotal = 0;
+      let printSubtotal = 0;
+      for (const [id, quantity] of cart) {
+        const book = books.find(item => item.id === id);
+        const lineTotal = book.price * quantity;
+        subtotal += lineTotal;
+        if (book.format === "Print Book") printSubtotal += lineTotal;
+      }
+      const discount = printSubtotal > 100 ? printSubtotal * 0.10 : 0;
+      const tax = (subtotal - discount) * 0.0625;
+      const hasPrintBooks = printSubtotal > 0;
+      const shipping = hasPrintBooks && printSubtotal <= 60 ? 5 : 0;
+      return { subtotal, discount, tax, shipping, total: subtotal - discount + tax + shipping, printSubtotal, hasPrintBooks };
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById("cart-items");
+      const emptyCart = document.getElementById("empty-cart");
+      const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+      document.getElementById("header-count").textContent = count;
+      document.getElementById("cart-count").textContent = `(${count})`;
+      document.getElementById("book-count").textContent = `${books.length} ${books.length === 1 ? "title" : "titles"}`;
+      emptyCart.hidden = count > 0;
+      cartItems.hidden = count === 0;
+      document.getElementById("checkout-button").disabled = count === 0;
+      cartItems.innerHTML = books.filter(book => cart.has(book.id)).map(book => {
+        const quantity = cart.get(book.id);
+        const title = escapeHTML(book.title);
+        return `
+          <div class="cart-item">
+            <div class="mini-cover mini-${book.art}" aria-hidden="true">${book.art === "ai" ? "✳" : book.art === "java" ? "{ }" : book.art === "cpp" ? "C+" : book.art === "linux" ? ">_" : book.art === "web" ? "&lt;/&gt;" : "Py"}</div>
+            <div class="cart-item-info">
+              <h3>${title}</h3>
+              <span class="format-badge">${book.format}</span>
+              <span class="cart-unit-price">${money(book.price)} each</span>
+              <div class="quantity-controls">
+                <button type="button" data-change="${book.id}" data-delta="-1" aria-label="Remove one ${title}">−</button>
+                <span>${quantity}</span>
+                <button type="button" data-change="${book.id}" data-delta="1" aria-label="Add one ${title}">+</button>
+                <button class="remove-button" type="button" data-remove="${book.id}">Remove</button>
+              </div>
+            </div>
+            <strong class="line-total">${money(book.price * quantity)}</strong>
+          </div>`;
+      }).join("");
+
+      const totals = getTotals();
+      document.getElementById("subtotal").textContent = money(totals.subtotal);
+      document.getElementById("discount").textContent = totals.discount ? `−${money(totals.discount)}` : "—";
+      document.getElementById("tax").textContent = money(totals.tax);
+      document.getElementById("shipping").textContent = money(totals.shipping);
+      document.getElementById("total").textContent = money(totals.total);
+      document.getElementById("shipping-note").textContent = !totals.hasPrintBooks
+        ? "No shipping charge for digital and audio titles."
+        : totals.shipping
+          ? `Spend more than $60 on print books for free shipping.`
+          : "Free shipping on print books!";
+      renderBooks();
+    }
+
+    bookGrid.addEventListener("click", event => {
+      const removeBookButton = event.target.closest("[data-remove-book]");
+      if (removeBookButton) {
+        const bookIndex = books.findIndex(book => book.id === removeBookButton.dataset.removeBook);
+        if (bookIndex === -1) return;
+
+        const book = books[bookIndex];
+        const cartNotice = cart.has(book.id) ? " This will also remove it from your cart." : "";
+        if (!window.confirm(`Remove "${book.title}" from the catalog?${cartNotice}`)) return;
+
+        cart.delete(book.id);
+        books.splice(bookIndex, 1);
+        renderCart();
+        return;
+      }
+
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const id = button.dataset.add;
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+    });
+
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const changeButton = event.target.closest("[data-change]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (removeButton) cart.delete(removeButton.dataset.remove);
+      if (changeButton) {
+        const id = changeButton.dataset.change;
+        const nextQuantity = (cart.get(id) || 0) + Number(changeButton.dataset.delta);
+        if (nextQuantity > 0) cart.set(id, nextQuantity);
+        else cart.delete(id);
+      }
+      renderCart();
+    });
+
+    const checkoutDialog = document.getElementById("checkout-dialog");
+    const checkoutForm = document.getElementById("checkout-form");
+
+    document.getElementById("add-book-button").addEventListener("click", () => {
+      if (addBookWindow && !addBookWindow.closed) {
+        addBookWindow.focus();
+        return;
+      }
+
+      addBookToken = window.crypto && typeof window.crypto.randomUUID === "function"
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`;
+      const popupURL = new URL("add-book.html", window.location.href);
+      popupURL.searchParams.set("token", addBookToken);
+      addBookWindow = window.open(popupURL.href, "addBookWindow", "popup,width=480,height=620,resizable=yes");
+
+      if (!addBookWindow) {
+        addBookToken = null;
+        window.alert("The add-book window was blocked. Allow pop-ups for this page and try again.");
+      }
+    });
+
+    window.addEventListener("message", event => {
+      if (event.source !== addBookWindow) return;
+      const message = event.data;
+      if (!message || message.type !== "bookstore:add-book" || message.token !== addBookToken) return;
+
+      const details = message.book;
+      if (
+        !details ||
+        typeof details.title !== "string" ||
+        typeof details.price !== "number" ||
+        !Number.isFinite(details.price) ||
+        details.price <= 0 ||
+        details.price > 1000000 ||
+        !BOOK_FORMATS.includes(details.format)
+      ) {
+        window.alert("The book details are invalid. Please check the title, price, and format.");
+        return;
+      }
+
+      const title = details.title.trim();
+      if (!title || title.length > 100) {
+        window.alert("Book titles must be between 1 and 100 characters.");
+        return;
+      }
+
+      books.push({
+        id: `custom-${nextCustomBookId++}`,
+        title,
+        price: Math.round(details.price * 100) / 100,
+        format: details.format,
+        art: "custom",
+        label: "NEW ARRIVAL",
+        tag: "Added to the collection"
+      });
+      renderCart();
+    });
+
+    document.getElementById("checkout-button").addEventListener("click", () => {
+      document.getElementById("receipt").hidden = true;
+      document.getElementById("place-order").textContent = "Place order →";
+      checkoutDialog.showModal();
+      document.getElementById("customer-name").focus();
+    });
+
+    checkoutForm.addEventListener("submit", event => {
+      if (event.submitter && event.submitter.value === "cancel") return;
+      event.preventDefault();
+      if (!checkoutForm.reportValidity()) return;
+      const name = document.getElementById("customer-name").value.trim();
+      if (!name) {
+        document.getElementById("customer-name").setCustomValidity("Please enter your name.");
+        checkoutForm.reportValidity();
+        document.getElementById("customer-name").setCustomValidity("");
+        return;
+      }
+      const totals = getTotals();
+      const lines = books.filter(book => cart.has(book.id)).map(book =>
+        `<div class="receipt-book"><span>${escapeHTML(book.title)} × ${cart.get(book.id)}<small>${book.format}</small></span><strong>${money(book.price * cart.get(book.id))}</strong></div>`
+      ).join("");
+      const receipt = document.getElementById("receipt");
+      receipt.innerHTML = `
+        <p class="receipt-thanks">Thank you, ${escapeHTML(name)}!</p>
+        ${lines}
+        <div class="receipt-row"><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></div>
+        ${totals.discount ? `<div class="receipt-row"><span>Print-book discount</span><strong>−${money(totals.discount)}</strong></div>` : ""}
+        <div class="receipt-row"><span>Sales tax</span><strong>${money(totals.tax)}</strong></div>
+        <div class="receipt-row"><span>Shipping</span><strong>${money(totals.shipping)}</strong></div>
+        <div class="receipt-row receipt-total"><span>Order total</span><strong>${money(totals.total)}</strong></div>`;
+      receipt.hidden = false;
+      document.getElementById("place-order").textContent = "Order ready ✓";
+    });
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* ==========================================
+   Vibrant & Modern Palette Stylesheet (style-vibrant.css)
+   ========================================== */
+
+:root {
+  --primary-color: #5b21b6;    /* Vibrant Purple */
+  --accent-color: #0d9488;     /* Teal Accent */
+  --text-dark: #1e293b;        /* Slate Dark */
+  --text-muted: #64748b;       /* Cool Gray */
+  --bg-light: #f8fafc;         /* Clean Soft Background */
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;     /* Light Border */
+  --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  padding: 3rem 1rem;
+}
+
+.resume-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(91, 33, 182, 0.08), 0 4px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.resume-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(to right, #5b21b6, #0d9488) 1;
+  margin-bottom: 2rem;
+}
+
+.header-text {
+  flex: 1;
+}
+
+h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #5b21b6, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-info {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.target-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Zoomed-in Photo with Colorful Ring */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1.3);
+  border: 3px solid #0d9488;
+  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.25);
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+ul {
+  margin-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.35srem;
+}
+
+p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}

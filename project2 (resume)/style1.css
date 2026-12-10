@@ -1,0 +1,131 @@
+/* ==========================================
+   Elegant Editorial Stylesheet (style-elegant.css)
+   ========================================== */
+
+:root {
+  --primary-color: #4a2228;    /* Rich Burgundy / Wine */
+  --accent-color: #8c6d53;     /* Muted Bronze / Gold */
+  --text-dark: #222222;        /* Soft Black */
+  --text-muted: #555555;       /* Charcoal Muted */
+  --bg-light: #fbf9f7;         /* Warm Ivory Background */
+  --border-color: #e6dfdc;     /* Warm Subtle Border */
+  --font-heading: Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  padding: 3rem 1rem;
+}
+
+.resume-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 3rem;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-color);
+}
+
+.resume-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--primary-color);
+  margin-bottom: 2rem;
+}
+
+.header-text {
+  flex: 1;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  color: var(--primary-color);
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-info {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.2px;
+}
+
+.target-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Zoomed-in Photo Styling */
+.profile-photo {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%; /* Shifts focus higher onto the face */
+  transform: scale(1.25);      /* Additional zoom scaling */
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+
+ul {
+  margin-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}

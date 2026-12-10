@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f4774">
+  <title>Add a Book | Crimson Pages</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="add-book-page">
+  <main class="add-book-card">
+    <p class="eyebrow">Grow the collection</p>
+    <h1>Add a book</h1>
+    <p class="add-book-description">Enter the book details below. It will appear in the bookstore when you submit.</p>
+
+    <form class="add-book-form" id="add-book-form">
+      <label for="book-title">Book name</label>
+      <input id="book-title" name="title" type="text" maxlength="100" required placeholder="Enter the book title">
+
+      <label for="book-price">Price</label>
+      <div class="price-input">
+        <span aria-hidden="true">$</span>
+        <input id="book-price" name="price" type="number" min="0.01" max="1000000" step="0.01" required placeholder="0.00">
+      </div>
+
+      <label for="book-format">Book format</label>
+      <select id="book-format" name="format" required>
+        <option value="Print Book">Print Book</option>
+        <option value="Audio Book">Audio Book</option>
+        <option value="E-Book">E-Book</option>
+      </select>
+
+      <p class="add-book-status" id="add-book-status" role="status" aria-live="polite"></p>
+      <button class="add-book-submit" type="submit">Add to bookstore <span aria-hidden="true">→</span></button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("add-book-form");
+    const titleInput = document.getElementById("book-title");
+    const priceInput = document.getElementById("book-price");
+    const status = document.getElementById("add-book-status");
+    const token = new URLSearchParams(window.location.search).get("token");
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      titleInput.setCustomValidity(titleInput.value.trim() ? "" : "Enter a book name.");
+      if (!form.reportValidity()) return;
+
+      if (!window.opener || window.opener.closed || !token) {
+        status.textContent = "The bookstore window is unavailable. Close this window and try again.";
+        return;
+      }
+
+      const book = {
+        title: titleInput.value.trim(),
+        price: Number(priceInput.value),
+        format: form.elements.format.value
+      };
+      const targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
+      window.opener.postMessage({ type: "bookstore:add-book", token, book }, targetOrigin);
+      status.textContent = `"${book.title}" was added to the bookstore. You can add another book.`;
+      form.reset();
+      titleInput.focus();
+    });
+  </script>
+</body>
+</html>
