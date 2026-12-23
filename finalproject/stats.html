@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#464655">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title> The Career Grimoire</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Career Grimoire HOME">
+        <img class="brand-logo" src="logo.png" alt="">
+        <span>Career <span class="brand-light">Grimoire</span></span>
+      </a>
+      <div class="topbar-right">
+        <a class="topbar-link" href="index.html">Job Tracker</a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Saved on Your Device</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark Theme" title="Dark Theme"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark theme</span></button>
+      </div>
+      <span id="theme-status" class="sr-only" role="status" aria-live="polite"></span>
+    </header>
+
+    <main class="page-shell insights-shell">
+      <!-- Introductory copy explains the purpose of this separate insights view. -->
+      <section class="intro insights-intro">
+        <div>
+          <h1>YOUR CAREER SEARCH</h1>
+          <p class="intro-copy">See how your applications are moving and discover tracked roles that line up with your experience.</p>
+        </div>
+      </section>
+
+      <!-- Summary figures are calculated from the same local tracker data as index.html. -->
+      <section class="insights-metrics" aria-label="Application statistics">
+        <article class="insight-metric">
+          <span class="metric-label">TRACKED ROLES</span>
+          <strong id="stat-total">0</strong>
+          <span class="metric-foot">Across your job search</span>
+        </article>
+        <article class="insight-metric">
+          <span class="metric-label">ACTIVE &amp; PENDING</span>
+          <strong id="stat-pipeline">0</strong>
+          <span class="metric-foot">Applied Positions</span>
+        </article>
+        <article class="insight-metric">
+          <span class="metric-label">INTERVIEWS &amp; OFFERS</span>
+          <strong id="stat-advanced">0</strong>
+          <span class="metric-foot">Roles Progressing</span>
+        </article>
+        <article class="insight-metric">
+          <span class="metric-label">ROLE MATCH %</span>
+          <strong id="stat-average">—</strong>
+          <span class="metric-foot">Based on uploaded resume skills matching with applications applied.</span>
+        </article>
+      </section>
+
+      <!-- Resume text is analyzed in-browser; only skill categories are persisted. -->
+      <section class="insights-grid">
+        <article class="insight-panel resume-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> RESUME SKILLS</p>
+              <h2>Match roles to your resume<span class="heading-period">.</span></h2>
+            </div>
+            <span class="resume-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="panel-copy">Choose a plain-text resume (.txt or .md) to upload. Skills will be detected in-browser; the file will not be uploaded or saved. Matches (based on skill overlap) will be scored against current applications.</p>
+          <div class="resume-upload">
+            <input id="resume-file" class="sr-only" type="file" accept=".txt,.md,text/plain" aria-label="Choose a plain-text resume">
+            <button id="upload-resume" class="button button-dark" type="button">Upload Resume File</button>
+            <span id="resume-status" class="resume-status" aria-live="polite">No resume skills added yet.</span>
+          </div>
+          <div id="resume-skills" class="skill-chips" aria-label="Detected resume skills"></div>
+          <button id="clear-resume" class="text-button clear-resume hidden" type="button">Remove Saved Resume Skills</button>
+          <p id="resume-error" class="inline-error hidden" role="alert"></p>
+        </article>
+
+        <article class="insight-panel status-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> APPLICATION MOMENTUM</p>
+              <h2>Skills Analysis</h2>
+            </div>
+          </div>
+          <div id="status-breakdown" class="status-breakdown" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <!-- Roles with descriptions are ranked by their overlap with detected resume skills. -->
+      <section class="insight-panel recommendations-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR BEST-FIT ROLES</p>
+            <h2>Skills Match<span class="heading-period">.</span></h2>
+          </div>
+          <a class="text-button tracker-link" href="index.html">View Tracked Jobs ↗</a>
+        </div>
+        <div id="role-recommendations" class="recommendations" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer"><a href="https://www.linkedin.com/in/altheadoherty/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>·</span><a href="https://github.com/AltheaDoherty/" target="_blank" rel="noopener noreferrer">GitHub Portfolio</a></footer>
+    </main>
+    <script src="career-matching.js"></script>
+    <script src="stats.js"></script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#464655">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Career Grimoire — Job Search Workspace</title>
+    <script src="theme.js"></script>
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- Shared header links the tracker, insights page, and theme controls. -->
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Career Grimoire home">
+        <img class="brand-logo" src="logo.png" alt="">
+        <span>Career <span class="brand-light">Grimoire</span></span>
+      </a>
+      <div class="topbar-right">
+        <a class="topbar-link" href="stats.html">Insights</a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Your tracker stays on this device</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark theme</span></button>
+        <button class="button button-dark button-small" id="add-job-top" type="button"><span aria-hidden="true">+</span> Add a job</button>
+      </div>
+      <span id="theme-status" class="sr-only" role="status" aria-live="polite"></span>
+    </header>
+
+    <main class="page-shell">
+      <h1 class="sr-only">Career Grimoire</h1>
+      <!-- Search area and radius narrow nearby job listings. -->
+      <section class="intro search-area-intro">
+        <div class="intro-aside">
+          <span class="today-label">YOUR SEARCH AREA</span>
+          <label class="sr-only" for="search-area">Search Area</label>
+          <div class="area-control">
+            <span class="pin-icon" aria-hidden="true">⌖</span>
+            <input id="search-area" type="text" placeholder="Enter City, State" autocomplete="address-level2">
+            <span class="area-separator"></span>
+            <label class="sr-only" for="search-radius">Search Radius</label>
+            <select id="search-radius" aria-label="Search Radius">
+              <option value="">Any distance</option>
+              <option value="10">10 mi</option>
+              <option value="25">25 mi</option>
+              <option value="35">35 mi</option>
+              <option value="50">50 mi</option>
+              <option value="75">75 mi</option>
+            </select>
+          </div>
+          <p class="area-hint">Editable anytime · used to filter nearby roles</p>
+        </div>
+      </section>
+
+      <!-- These headline counts are recalculated from saved jobs on each render. -->
+      <section class="metrics" aria-label="Search overview">
+        <article class="metric-card">
+          <span class="metric-label">FRESH</span>
+          <div class="metric-main"><strong id="metric-recent">0</strong><span>roles in the last 3 days</span></div>
+          <span class="metric-foot"><span class="metric-indicator"></span> Updated as you add jobs</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">IN YOUR PIPELINE</span>
+          <div class="metric-main"><strong id="metric-pipeline">0</strong><span>applications in progress</span></div>
+          <span class="metric-foot"><span class="metric-indicator indicator-blue"></span> Applied through offer</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">STRONG MATCHES</span>
+          <div class="metric-main"><strong id="metric-matches">0</strong><span>match your experience</span></div>
+          <span class="metric-foot"><span class="metric-indicator indicator-gold"></span> Based on your resume skills</span>
+        </article>
+      </section>
+
+      <!-- The main workspace combines filtered opportunities with map and company sources. -->
+      <section class="workspace" aria-label="Job search workspace">
+        <div class="jobs-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> YOUR OPPORTUNITIES</p>
+            </div>
+            <div class="section-actions">
+              <input id="csv-file" class="sr-only" type="file" accept=".csv,text/csv" aria-label="Choose applications CSV">
+              <button class="button button-outline" id="import-csv" type="button">Import CSV</button>
+              <button class="button button-outline" id="add-job-main" type="button"><span aria-hidden="true">+</span> Add a job</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true"></span>
+              <label class="sr-only" for="job-search">Search jobs</label>
+              <input id="job-search" type="search" placeholder="Search title, skill or company">
+            </div>
+            <label class="sr-only" for="company-filter">Filter by company</label>
+            <select id="company-filter" class="filter-select">
+              <option value="">All Companies</option>
+            </select>
+            <label class="sr-only" for="view-filter">Filter jobs</label>
+            <select id="view-filter" class="filter-select">
+              <option value="all">All posting dates</option>
+              <option value="recent">Posted in last 3 days</option>
+              <option value="week">Posted within 7 days</option>
+              <option value="two-weeks">Posted within 2 weeks</option>
+              <option value="month-plus">Posted 1 month+</option>
+              <option value="pipeline">Application pipeline</option>
+            </select>
+          </div>
+
+          <div class="list-meta">
+            <span id="results-label">0 opportunities</span>
+            <span class="freshness-key"><span class="freshness-dot"></span> <span id="freshness-label">Posted within 3 days</span></span>
+          </div>
+          <div id="job-list" class="job-groups" aria-live="polite"></div>
+        </div>
+
+        <aside class="right-column">
+          <section class="map-card">
+            <div class="map-heading">
+              <div>
+                <h2>Application Locations</h2>
+              </div>
+              <span class="map-count" id="map-count">0</span>
+            </div>
+            <p class="map-description">Select a job pin to compare travel options from home.</p>
+            <div class="home-location-control">
+              <label for="home-location">Home Location <span class="field-hint">(city, state; optional)</span></label>
+              <div class="home-location-entry">
+                <input id="home-location" type="text" maxlength="100" placeholder="Enter your city, state" autocomplete="address-level2">
+                <button type="button" class="button button-outline button-small" id="save-home-location">Show Home</button>
+              </div>
+              <button type="button" class="text-button hidden" id="clear-home-location">Remove Home Pin</button>
+            </div>
+            <div class="map-area">
+              <div id="jobs-map" class="jobs-map" role="region" aria-label="Map of applied jobs"></div>
+              <div id="map-empty" class="map-empty">Add a home location or apply to a role to see pins here.</div>
+            </div>
+            <div class="map-legend"><span class="map-legend-dot"></span> Applications <span class="map-legend-star" aria-hidden="true">★</span> Home</div>
+          </section>
+
+          <section class="sources-card">
+            <div class="sources-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> WHERE TO LOOK</p>
+                <h2>Company Sources</h2>
+              </div>
+              <button class="icon-button" id="add-source-button" type="button" aria-label="Add company source" title="Add company source">+</button>
+            </div>
+            <p class="sources-copy">Keep your target career pages together. Open a source to browse its current listings.</p>
+            <div id="source-list" class="source-list"></div>
+            <button class="text-button" id="manage-sources-button" type="button">+ Add a company website</button>
+          </section>
+          <p class="local-note"><span aria-hidden="true">◈</span> Job and resume-match data stays in this browser. Location coordinates are sent to OpenStreetMap and OSRM to place pins and estimate driving routes. MBTA and Amtrak links open their official trip-search pages.</p>
+        </aside>
+      </section>
+      <footer class="footer"><a href="https://www.linkedin.com/in/altheadoherty/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>·</span><a href="https://github.com/AltheaDoherty/" target="_blank" rel="noopener noreferrer">GitHub Portfolio</a></footer>
+    </main>
+
+    <!-- One form supports both creating and editing a tracked role. -->
+    <dialog id="job-dialog" class="form-dialog">
+      <form id="job-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> BUILD YOUR PIPELINE</p>
+            <h2 id="job-dialog-title">Add a role<span class="heading-period">.</span></h2>
+          </div>
+          <button type="button" class="icon-button close-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <input type="hidden" id="job-id">
+        <div class="form-grid">
+          <label class="form-field field-wide">Job title<input id="job-title" name="title" required maxlength="120" placeholder="e.g. Information Security Analyst"></label>
+          <label class="form-field">Company<input id="job-company" name="company" required maxlength="100" placeholder="Company name"></label>
+          <label class="form-field">Location <span class="field-hint">(city, state)</span><input id="job-location" name="location" maxlength="100" placeholder=""></label>
+          <label class="form-field">Salary<input id="job-salary" name="salary" maxlength="80" placeholder="e.g. $75,000–$95,000 / year"></label>
+          <label class="form-field">Work Arrangement
+            <select id="job-arrangement" name="arrangement">
+              <option value="" selected>Choose Arrangement</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </label>
+          <label class="form-field">Date posted<input id="job-date" name="postedAt" type="date"></label>
+          <label class="form-field">Date applied<input id="job-applied-date" name="appliedAt" type="date"></label>
+          <label class="form-field">Application status
+            <select id="job-status" name="status" required>
+              <option value="" selected>Choose Status</option>
+              <option>Saved</option><option>Ready to Apply</option><option>Applied</option><option>Forwarded</option><option>Interviewing</option><option>Offer</option><option>Rejected</option><option>Withdrawn</option>
+            </select>
+          </label>
+          <label class="form-field field-wide">Job Posting URL<input id="job-url" name="url" type="url" maxlength="500" placeholder="https://careers.example.com/role"></label>
+          <div class="form-field field-wide">
+            <label for="job-description">Requirements or Job Description <span class="field-hint">Used to estimate your resume match</span></label>
+            <textarea id="job-description" name="description" rows="4" maxlength="12000" placeholder="Paste the requirements or job description here…"></textarea>
+            <div class="description-actions">
+              <button type="button" id="scan-job-description" class="button button-quiet">Scan Description</button>
+              <span id="job-description-status" class="field-hint" aria-live="polite">Details will fill automatically when detected.</span>
+            </div>
+          </div>
+        </div>
+        <p class="form-footnote">Match scores compare this description with skills summarized from your resume. The resume itself is not uploaded or stored.</p>
+        <div class="dialog-actions">
+          <button type="button" id="delete-job" class="button button-danger hidden">Delete Role</button>
+          <span class="action-spacer"></span>
+          <button type="button" class="button button-quiet close-dialog">Cancel</button>
+          <button type="submit" class="button button-dark">Save Role</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Company sources are saved links; the app does not crawl their websites. -->
+    <dialog id="source-dialog" class="form-dialog source-dialog">
+      <form id="source-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> CURATE YOUR SEARCH</p>
+            <h2>Add a Source<span class="heading-period">.</span></h2>
+          </div>
+          <button type="button" class="icon-button close-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <p class="dialog-copy">Save an employer's career page or job-search URL. Career Grimoire keeps these links handy; it does not crawl or scrape websites.</p>
+        <label class="form-field">Company name<input id="source-company" required maxlength="100" placeholder="e.g. Acme Security"></label>
+        <label class="form-field">Careers or job search URL<input id="source-url" required type="url" maxlength="500" placeholder="https://company.com/careers"></label>
+        <div class="dialog-actions">
+          <button type="button" class="button button-quiet close-dialog">Cancel</button>
+          <button type="submit" class="button button-dark">Save Source</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- Supporting feature files: stats.html, stats.js, career-matching.js, and theme.js. -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="career-matching.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

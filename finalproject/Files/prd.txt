@@ -1,0 +1,28 @@
+I want to build a new app and I need a complete PRD (Product Requirements Document) before writing any code.
+My idea: job search and application tracking web app (Career Grimoire) that helps users track roles, application stages, target company links, applied locations on a map, and resume skill overlap.
+it helps people who are disorganized and easily lose track of things.
+Who will use it: job seekers
+How I do this today: Excel, paper and it gets hard to remember all the details, it looks ugly on excel, nothing compares resume to roles
+Devices: phone, computer, both; Windows/Android/iPhone
+Must-haves: upload resume, compare skills to jobs with resume, input location , add, edit, save/star, and delete jobs across 8 statuses (Saved, Ready to apply, Applied, Forwarded, Interviewing, Offer, Rejected, Withdrawn), organized into Advanced Applications, Pending Opportunities, Older than 3 days, and Closed applications, Search, filters, & distance radius: Filter by keyword, company, posting-date window, or Haversine distance (10–250 miles) from a configurable search area
+Theme & local storage: Persist tracker state (signal-search-data-v1) and light/dark theme (career-tracker-theme-v1) in localStorage with rollback on write errors.
+
+Nice-to-haves: [features that can wait]
+Constraints: Require Title and Company on roles; allow only http: or https: URLs; validate YYYY-MM-DD dates.,Enforce input length limits (Title 120, Company 100, Location 100, Salary 80, URL 500, Description 12,000 characters), Deduplicate CSV imports on normalized company | title | location and skip unsupported statuses, Restrict resume uploads to .txt and .md files up to 2 MB, Cache geocoded locations and pace uncached Nominatim requests at least 1.1s apart, Data needs: Browser localStorage keys for tracker data (jobs, sources, resumeSkills) and theme preference, plus bundled static assets (logo.png, FairySpellCustomDemo-MA4Op.ttf, Leaflet assets) and external OpenStreetMap tile/geocoding requests.,rivacy needs: Keep all job entries, career sources, and extracted skill labels local to the user's browser; discard uploaded resume text after skill extraction; send only location strings externally for map/distance resolution.
+
+Please write the PRD with these sections:
+1. Summary and goals
+2. Users and roles
+3. Problem and current process
+4. Features, split into a first version (MVP) and later phases
+5. User stories
+6. Data to store (main entities and fields)
+7. Screens and main flows
+8. Security and privacy (never store passwords in the app)
+9. Assumptions
+10. Open questions
+11. Acceptance criteria for each MVP feature (as a table)
+12. Success measures with clear targets
+13. Risks
+14. Suggested next steps (mock-ups, tech choice, build, testing)
+Before writing it, ask me any questions you need to fill gaps. Keep the language simple, since this is for a beginner.
