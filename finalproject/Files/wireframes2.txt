@@ -1,0 +1,29 @@
++-------------------------------------------------------+
+| — BUILD YOUR PIPELINE                             [×] |
+| Add a role. (or Edit a role.)                         |
+|                                                       |
+| Job title *                                           |
+| [ e.g. Information Security Analyst                 ] |
+|                                                       |
+| Company *                   Location (city, state)    |
+| [ Company name           ]  [ Boston, MA            ] |
+|                                                       |
+| Salary                      Work arrangement          |
+| [ e.g. $75,000-$95,000   ]  [ Not specified       v ] |
+|                                                       |
+| Date posted                 Date applied              |
+| [ YYYY-MM-DD             ]  [ YYYY-MM-DD            ] |
+|                                                       |
+| Application status                                    |
+| [ Saved                                           v ] |
+|                                                       |
+| Job posting URL                                       |
+| [ https://careers.example.com/role                  ] |
+|                                                       |
+| Requirements or job description                       |
+| [ Paste requirements or job description here...     ] |
+|                                                       |
+| Match scores compare description with resume skills.  |
+|-------------------------------------------------------|
+| [Delete role (edit only)]        [Cancel] [Save role] |
++-------------------------------------------------------+

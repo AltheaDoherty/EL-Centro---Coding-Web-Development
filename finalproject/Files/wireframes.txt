@@ -1,0 +1,33 @@
++-----------------------------------------------------------------------------------+
+| [Logo] Career Grimoire            Insights | * Stays on device | [☾ Dark] [+ Add] |
++-----------------------------------------------------------------------------------+
+| YOUR SEARCH AREA                                                                  |
+| [ ⌖ Boston, MA                      | 50 mi v ]                                   |
+| Editable anytime · used to filter nearby roles                                    |
++-----------------------------------------------------------------------------------+
+| +-----------------------+  +-----------------------+  +-----------------------+   |
+| | FRESH · LAST 3 DAYS   |  | IN YOUR PIPELINE      |  | STRONG MATCHES        |   |
+| | 0 roles in last 3d    |  | 0 applications        |  | 0 match experience    |   |
+| +-----------------------+  +-----------------------+  +-----------------------+   |
++-----------------------------------------------------------------------------------+
+| — YOUR OPPORTUNITIES      [Import CSV] [+ Add a job] | +------------------------+ |
+| [Search title, skill, company] [Company v] [View v] | Application Locations [0]|  |
+| 0 matching jobs                  * Posted within 3d  | +------------------------+ |
+|                                                      | |   [Leaflet OSM Map]    | |
+| Advanced Applications                            [0] | |   (Pins for applied)   | |
+| +--------------------------------------------------+ | +------------------------+ |
+| | Set a job to Forwarded, Interviewing, or Offer...| | * Applied & beyond       | |
+| +--------------------------------------------------+ | +------------------------+ |
+|                                                      | | — WHERE TO LOOK      [+]| |
+| Pending Opportunities                            [1] | | Company sources          | |
+| +--------------------------------------------------+ | | [A] Acme Corp   Open ↗ × | |
+| | Security Analyst                      [75% match] | | | + Add a company website  | |
+| | Acme Corp                                        | | +------------------------+ |
+| | ⌖ Boston, MA   ◷ Hybrid   $ $85,000 / year       | | ◈ Data stays in browser. | |
+| | Posted today  View posting ↗ [Applied v] [★] [✎] | |                          | |
+| +--------------------------------------------------+ |                          | |
+|                                                      |                          | |
+| [› Older than 3 days (collapsed)]                    |                          | |
+| [› Closed applications (collapsed)]                  |                          | |
++-----------------------------------------------------------------------------------+
+*(On mobile < 680px: Right column stacks above the jobs list; metric cards stack 1-per-row.)*

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#464655">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Resume Builder — Career Grimoire</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Career Grimoire home">
+        <img class="brand-logo" src="logo.png" alt="">
+        <span>Career <span class="brand-light">Grimoire</span></span>
+      </a>
+      <div class="topbar-right">
+        <a class="topbar-link" href="index.html">Job Tracker</a>
+        <a class="topbar-link" href="stats.html">Insights</a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Your Files Stay On This Device</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark theme</span></button>
+      </div>
+      <span id="theme-status" class="sr-only" role="status" aria-live="polite"></span>
+    </header>
+
+    <main class="page-shell resume-shell">
+      <section class="intro resume-intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CAREER TOOLKIT</p>
+          <h1>RESUME BUILDER</h1>
+          <p class="intro-copy">Create a resume from scratch or open an existing text-based resume to edit it. List your skills under a Skills heading, then analyze your resume to update the skills used by your job matches.</p>
+        </div>
+      </section>
+
+      <section class="resume-workspace" aria-label="Resume editor and preview">
+        <article class="resume-editor">
+          <h2>Your Resume</h2>
+          <p class="resume-editor-copy">Write or paste your resume below. List skills under a Skills heading, separated by commas or one per line. PDF, TXT, and Markdown files can be opened here; scanned PDFs may not contain editable text.</p>
+          <div class="resume-tools">
+            <input id="resume-file" class="sr-only" type="file" accept=".pdf,.txt,.md,text/plain,application/pdf" aria-label="Choose a PDF, TXT, or Markdown resume">
+            <button id="open-resume" class="button button-outline" type="button">Open a Resume File</button>
+            <button id="starter-template" class="button button-outline" type="button">Load Starter Template</button>
+            <span id="resume-file-status" class="resume-file-status" aria-live="polite"></span>
+          </div>
+          <label class="sr-only" for="resume-content">Resume Contents</label>
+          <textarea id="resume-content" class="resume-content" spellcheck="true" placeholder="Your Name&#10;City, State | email@example.com | (555) 123-4567&#10;&#10;PROFESSIONAL SUMMARY&#10;A brief introduction about your experience and goals.&#10;&#10;SKILLS&#10;Add relevant skills separated by commas.&#10;&#10;EXPERIENCE&#10;Job Title — Company | Dates&#10;Describe your impact and accomplishments.&#10;&#10;EDUCATION&#10;Degree — School | Graduation date"></textarea>
+          <div class="resume-editor-actions">
+            <button id="download-resume" class="button button-dark" type="button">Download as TXT</button>
+            <button id="print-resume" class="button button-outline" type="button">Print / Save as PDF</button>
+            <button id="analyze-resume" class="button button-outline" type="button">Analyze &amp; Save Skills</button>
+          </div>
+          <p id="resume-error" class="resume-error hidden" role="alert"></p>
+          <p id="resume-skill-status" class="resume-storage-note" role="status" aria-live="polite"></p>
+        </article>
+
+        <aside class="resume-preview-panel">
+          <h2>Live Preview</h2>
+          <pre id="resume-preview" class="resume-preview"></pre>
+          <p class="resume-storage-note">Your resume text stays in this page and is not stored. Only detected skill labels are saved to this browser for job matching.</p>
+        </aside>
+      </section>
+      <footer class="footer"><a href="https://www.linkedin.com/in/altheadoherty/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>·</span><a href="https://github.com/AltheaDoherty/" target="_blank" rel="noopener noreferrer">GitHub Portfolio</a></footer>
+    </main>
+
+    <script src="career-matching.js"></script>
+    <script src="resume-builder.js"></script>
+  </body>
+</html>
